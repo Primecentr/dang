@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>a lil gift</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0a0f;
+            overflow-x: hidden;
+            color: white;
+            cursor: none;
+        }
+        
+        .font-valorant { font-family: 'Orbitron', sans-serif; }
+        
+        
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ff006e;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(255,0,110,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s ease;
+        }
+        
+        .cursor.hover {
+            transform: scale(2);
+            border-color: #8338ec;
+        }
+        
+        
+        .clove-text-gradient {
+            background: linear-gradient(to right, #ff006e, #8338ec, #3a86ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.8; } }
+        @keyframes glow { 
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 20px #ff006e); } 
+            50% { filter: brightness(1.3) drop-shadow(0 0 40px #8338ec); } 
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        @keyframes neonFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+            25% { opacity: 0.95; }
+            75% { opacity: 0.85; }
+        }
+        
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            30% { transform: scale(1.1); }
+        }
+        
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        @keyframes float3d {
+            0%, 100% { transform: perspective(1000px) translateZ(0px) rotateX(0deg); }
+            50% { transform: perspective(1000px) translateZ(50px) rotateX(10deg); }
+        }
+        
+        @keyframes liquid {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            25% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+            50% { border-radius: 50% 60% 30% 60% / 50% 60% 30% 60%; }
+            75% { border-radius: 60% 40% 60% 40% / 70% 30% 50% 50%; }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+        
+        
+        .butterfly { animation: float 6s ease-in-out infinite; }
+        .spin-slow { animation: spin 20s linear infinite; }
+        .pulse-glow { animation: pulse 2s ease-in-out infinite, glow 3s ease-in-out infinite; }
+        .glitch-effect { animation: glitch 0.3s infinite; }
+        .neon-flicker { animation: neonFlicker 0.1s infinite; }
+        .morph-animation { animation: morph 8s ease-in-out infinite; }
+        .heartbeat-animation { animation: heartbeat 1.5s infinite; }
+        .float-3d { animation: float3d 4s ease-in-out infinite; }
+        .liquid-animation { animation: liquid 10s ease-in-out infinite; }
+        .rainbow-text { animation: rainbow 5s linear infinite; }
+        
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        
+        .neon-border {
+            position: relative;
+            background: rgba(10, 10, 15, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #ff006e);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+        
+        .neon-border:hover::before {
+            opacity: 1;
+            animation: borderRotate 3s linear infinite;
+        }
+        
+        .neon-border::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: #0a0a0f;
+            border-radius: 18px;
+            z-index: -1;
+        }
+        
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-strong {
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 0, 110, 0.2);
+        }
+        
+        
+        .btn-clove {
+            background: linear-gradient(135deg, #ff006e 0%, #8338ec 50%, #3a86ff 100%);
+            background-size: 200% 200%;
+            border: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            animation: gradientShift 3s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-clove::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-clove:hover::before {
+            left: 100%;
+        }
+        
+        .btn-clove:hover { 
+            transform: translateY(-3px) scale(1.05); 
+            box-shadow: 0 15px 40px rgba(255,0,110,0.6), 0 0 60px rgba(131,56,236,0.4);
+        }
+        
+        
+        .hero-container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg-text {
+            position: absolute;
+            font-size: 20vw;
+            font-weight: 900;
+            opacity: 0.03;
+            white-space: nowrap;
+            animation: slideBg 20s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes slideBg {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+        
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1;
+            text-shadow: 0 0 40px rgba(255,0,110,0.5), 0 0 80px rgba(131,56,236,0.3);
+            animation: glow 2s ease-in-out infinite;
+            position: relative;
+        }
+        
+        .hero-title::after {
+            content: 'winwinwinTwin day!';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #ff006e, #8338ec, #3a86ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.5;
+            filter: blur(20px);
+            z-index: -1;
+        }
+        
+        .hero-subtitle {
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: #ff006e;
+            text-shadow: 0 0 20px #ff006e;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-subtitle::before,
+        .hero-subtitle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff006e);
+        }
+        
+        .hero-subtitle::before {
+            right: 100%;
+            margin-right: 20px;
+        }
+        
+        .hero-subtitle::after {
+            left: 100%;
+            margin-left: 20px;
+            background: linear-gradient(90deg, #ff006e, transparent);
+        }
+        
+        
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff006e, #8338ec, #3a86ff);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+            padding: 0 2rem;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff006e;
+            border-radius: 50%;
+            top: 0;
+            box-shadow: 0 0 20px #ff006e;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 0, 110, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
+        }
+        
+        
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background: rgba(10, 10, 15, 0.95);
+            border: 2px solid rgba(255, 0, 110, 0.5);
+            border-radius: 20px;
+            padding: 1rem;
+            z-index: 100;
+            transform: translateY(120%);
+            transition: transform 0.3s ease;
+        }
+        
+        .music-player.active {
+            transform: translateY(0);
+        }
+        
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 101;
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff);
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+        
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(5deg) translateZ(20px);
+        }
+        
+        
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        
+        
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255,0,110,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,0,110,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+        
+        
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0f, #1a0b2e, #0a0a0f);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.5s;
+        }
+        
+        .loading-spinner {
+            width: 100px;
+            height: 100px;
+            border: 4px solid rgba(255,0,110,0.1);
+            border-top-color: #ff006e;
+            border-right-color: #8338ec;
+            border-bottom-color: #3a86ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            position: relative;
+        }
+        
+        .loading-spinner::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border: 2px solid transparent;
+            border-top-color: rgba(255,0,110,0.3);
+            border-radius: 50%;
+            animation: spin 3s linear infinite reverse;
+        }
+        
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 0, 110, 0.2);
+            transition: all 0.3s;
+        }
+        
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            box-shadow: 0 5px 30px rgba(255, 0, 110, 0.2);
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 1rem;
+            color: rgba(255,255,255,0.7);
+            transition: all 0.3s;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            color: #fff;
+            text-shadow: 0 0 20px #ff006e;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff006e, #8338ec);
+            transition: width 0.3s;
+        }
+        
+        .nav-item:hover::after, .nav-item.active::after { width: 80%; }
+        
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .orb-1 { width: 300px; height: 300px; background: rgba(255,0,110,0.3); top: 10%; left: 10%; animation-delay: 0s; }
+        .orb-2 { width: 400px; height: 400px; background: rgba(131,56,236,0.2); top: 50%; right: 5%; animation-delay: 2s; }
+        .orb-3 { width: 250px; height: 250px; background: rgba(58,134,255,0.25); bottom: 20%; left: 30%; animation-delay: 4s; }
+        
+        
+        .smoke {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(131,56,236,0.4) 0%, rgba(255,0,110,0.2) 40%, transparent 70%);
+            filter: blur(40px);
+            animation: smokeFloat 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes smokeFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+            50% { transform: translate(50px, -40px) scale(1.3); opacity: 0.3; }
+        }
+        
+        
+        .game-container {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid rgba(131,56,236,0.3);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .game-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,0,110,0.2);
+        }
+        
+        .game-container::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,0,110,0.1), transparent, rgba(131,56,236,0.1), transparent, rgba(58,134,255,0.1), transparent);
+            animation: spin 10s linear infinite;
+            pointer-events: none;
+        }
+        
+        
+        .stats-card {
+            background: linear-gradient(135deg, rgba(26,11,46,0.8), rgba(45,27,78,0.8));
+            border: 2px solid rgba(255,0,110,0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255,0,110,0.3);
+            border-color: rgba(255,0,110,0.6);
+        }
+        
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff);
+            opacity: 0.5;
+        }
+        
+        
+        .ability-card {
+            background: linear-gradient(135deg, rgba(26,11,46,0.9), rgba(45,27,78,0.9));
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .ability-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #ff006e);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+            animation: borderRotate 3s linear infinite;
+        }
+        
+        .ability-card:hover::before { opacity: 1; }
+        .ability-card:hover { 
+            transform: translateY(-5px) scale(1.02); 
+            box-shadow: 0 20px 40px rgba(255,0,110,0.3);
+        }
+        
+        
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #0a0a0f; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(to bottom, #ff006e, #8338ec, #3a86ff); 
+            border-radius: 6px; 
+            box-shadow: 0 0 10px rgba(255,0,110,0.5);
+        }
+        
+        ::selection {
+            background: rgba(255,0,110,0.5);
+            color: white;
+            text-shadow: 0 0 10px #ff006e;
+        }
+        
+        
+        @media (max-width: 768px) {
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; left: 0 !important; padding-left: 50px; text-align: left !important; }
+            .timeline-dot { left: 10px !important; right: auto !important; }
+            .cursor, .cursor-follower { display: none; }
+            body { cursor: auto; }
+        }
+        
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        
+        .quote-box {
+            position: relative;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid #ff006e;
+            border-radius: 0 15px 15px 0;
+            margin: 2rem 0;
+        }
+        
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: #ff006e;
+            opacity: 0.3;
+            font-family: serif;
+        }
+        
+        
+        .achievement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, rgba(255,0,110,0.2), rgba(131,56,236,0.2));
+            border: 2px solid rgba(255,0,110,0.5);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .achievement-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255,0,110,0.4);
+        }
+        
+        
+        .parallax-layer {
+            position: absolute;
+            width: 100%;
+            height: 120%;
+            top: -10%;
+            pointer-events: none;
+        }
+        
+        
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff006e;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #8338ec;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(12px, 9999px, 52px, 0); }
+            20% { clip: rect(65px, 9999px, 11px, 0); }
+            40% { clip: rect(26px, 9999px, 89px, 0); }
+            60% { clip: rect(78px, 9999px, 14px, 0); }
+            80% { clip: rect(33px, 9999px, 66px, 0); }
+            100% { clip: rect(55px, 9999px, 99px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            20% { clip: rect(12px, 9999px, 52px, 0); }
+            40% { clip: rect(78px, 9999px, 33px, 0); }
+            60% { clip: rect(26px, 9999px, 88px, 0); }
+            80% { clip: rect(44px, 9999px, 14px, 0); }
+            100% { clip: rect(11px, 9999px, 66px, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative grid-bg">
+
+    
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+    
+    
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    
+    <div id="loading-screen">
+        <div class="loading-spinner mb-6"></div>
+        <div class="font-valorant text-3xl clove-text-gradient glow-text mb-2">twin system loadin</div>
+        <div class="text-gray-400 mt-2 mb-4">js hold a sec..</div>
+        <div class="flex gap-2 mb-4">
+            <div class="w-3 h-3 rounded-full bg-pink-500 animate-pulse"></div>
+            <div class="w-3 h-3 rounded-full bg-purple-500 animate-pulse" style="animation-delay: 0.2s;"></div>
+            <div class="w-3 h-3 rounded-full bg-blue-500 animate-pulse" style="animation-delay: 0.4s;"></div>
+        </div>
+        <div class="text-sm text-pink-400 animate-pulse"></div>
+        <div class="mt-8 w-64 h-2 bg-gray-800 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 animate-pulse" style="width: 100%; animation: shimmer 2s infinite;"></div>
+        </div>
+    </div>
+
+    
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    
+    <div class="smoke w-96 h-96 top-20 -left-20"></div>
+    <div class="smoke w-80 h-80 bottom-40 right-10" style="animation-delay: 2s;"></div>
+    <div class="smoke w-64 h-64 top-1/2 left-1/3" style="animation-delay: 4s;"></div>
+
+    <canvas id="particles"></canvas>
+    
+    
+    <nav id="navbar">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <div class="flex items-center gap-4">
+                <span class="text-3xl butterfly pulse-glow">🦋</span>
+                <span class="font-valorant text-xl clove-text-gradient glow-text hidden sm:block">bday of the best person in the world</span>
+            </div>
+            <div class="hidden md:flex gap-2 text-sm font-bold tracking-wider">
+                <a href="#hero" class="nav-item active">ana sayfa</a>
+                <a href="#stats" class="nav-item">'stat'st'kler</a>
+                <a href="#abilities" class="nav-item">yetenekler</a>
+                <a href="#timeline" class="nav-item">anilar</a>
+                <a href="#games" class="nav-item">oyunlar</a>
+                <a href="#achievements" class="nav-item">basarimlar</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-pink-400 font-valorant text-lg neon-text-pink" id="clock">22:45:25</div>
+                <button class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 backdrop-blur-lg border-t border-pink-500/20">
+            <div class="flex flex-col p-4 gap-2">
+                <a href="#hero" class="nav-item">ana sayfa</a>
+                <a href="#stats" class="nav-item">'stat'st'kler</a>
+                <a href="#abilities" class="nav-item">yetenekler</a>
+                <a href="#timeline" class="nav-item">anilar</a>
+                <a href="#games" class="nav-item">oyunlar</a>
+                <a href="#achievements" class="nav-item">basarimlar</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="relative z-10">
+        
+        
+        <section id="hero" class="hero-container relative">
+            <div class="hero-bg-text font-valorant">TWIN TWIN TWIN</div>
+            
+            <div class="parallax-layer" data-speed="0.5">
+                <div class="absolute top-20 left-10 text-6xl opacity-20 butterfly">🦋</div>
+                <div class="absolute bottom-40 right-20 text-8xl opacity-10 butterfly" style="animation-delay: 1s;">🦋</div>
+            </div>
+            
+            <div class="text-center relative z-10 px-4 reveal active">
+                <div class="mb-6">
+                    <span class="text-6xl butterfly inline-block">🦋</span>
+                </div>
+                
+                <h1 class="hero-title font-valorant clove-text-gradient mb-4 glitch-text" data-text="winwinwinTwin day!">
+                    winwinwinTwin<br>day!
+                </h1>
+                
+                <div class="hero-subtitle font-valorant mb-8">
+                    BDAY MODE TWINIFIED
+                </div>
+                
+                <div class="flex items-center justify-center gap-4 mb-8">
+                    <div class="w-16 h-px bg-gradient-to-r from-transparent to-pink-500"></div>
+                    <span class="text-2xl butterfly">🦋</span>
+                    <div class="w-16 h-px bg-gradient-to-l from-transparent to-pink-500"></div>
+                </div>
+                
+                <div class="max-w-2xl mx-auto">
+                    <p class="text-2xl md:text-3xl font-valorant text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 mb-4">
+                        iyiki dogup bize twin lideri oldun
+                    </p>
+                    <p class="text-gray-400 italic text-lg">
+                        "W twin"
+                    </p>
+                </div>
+                
+                <div class="mt-12 flex justify-center gap-4 flex-wrap">
+                    <a href="#games" class="btn-clove text-white font-bold py-4 px-8 rounded-full text-lg font-valorant neon-border inline-flex items-center gap-2">
+                        <i class="fas fa-gamepad"></i> oyunlara bak bakemmm
+                    </a>
+                    <a href="#timeline" class="glass text-white font-bold py-4 px-8 rounded-full text-lg font-valorant border border-pink-500/50 hover:border-pink-500 transition-all inline-flex items-center gap-2">
+                        <i class="fas fa-clock"></i> see the memories
+                    </a>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i class="fas fa-chevron-down text-pink-500 text-2xl"></i>
+            </div>
+        </section>
+
+        
+        <section id="stats" class="py-20 px-4">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="font-valorant text-4xl md:text-5xl text-center mb-16 clove-text-gradient glow-text reveal">
+                    twin stats
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="stats-card neon-border reveal" style="transition-delay: 0.1s;">
+                        <div class="text-5xl mb-4 animate-bounce">🎂</div>
+                        <div class="stat-number" data-target="1">0</div>
+                        <div class="text-gray-400 uppercase tracking-wider text-sm mb-2">SEVİYE ATLADIN!</div>
+                        <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden mt-4">
+                            <div class="h-full bg-gradient-to-r from-pink-500 to-purple-500" style="width: 100%"></div>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-2 italic">"yeni yas yeni sorumluluklar"</div>
+                    </div>
+                    
+                    <div class="stats-card neon-border reveal" style="transition-delay: 0.2s;">
+                        <div class="text-5xl mb-4 animate-pulse">⚡</div>
+                        <div class="stat-number" data-target="100">0</div>
+                        <div class="text-gray-400 uppercase tracking-wider text-sm mb-2">ENERJİ</div>
+                        <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden mt-4">
+                            <div class="h-full bg-gradient-to-r from-purple-500 to-blue-500 animate-pulse" style="width: 90%"></div>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-2 italic">"sonsuz bi enerji"</div>
+                    </div>
+                    
+                    <div class="stats-card neon-border reveal" style="transition-delay: 0.3s;">
+                        <div class="text-5xl mb-4 butterfly">🦋</div>
+                        <div class="stat-number" data-target="999">0</div>
+                        <div class="text-gray-400 uppercase tracking-wider text-sm mb-2">kebelek</div>
+                        <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden mt-4">
+                            <div class="h-full bg-gradient-to-r from-blue-500 to-pink-500" style="width: 100%"></div>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-2 italic">"kac dane kebelek hakkini vermissin"</div>
+                    </div>
+                    
+                    <div class="stats-card neon-border reveal" style="transition-delay: 0.4s;">
+                        <div class="text-5xl mb-4 heartbeat-animation">💝</div>
+                        <div class="stat-number" data-target="100">0</div>
+                        <div class="text-gray-400 uppercase tracking-wider text-sm mb-2">pure twin</div>
+                        <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden mt-4">
+                            <div class="h-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500" style="width: 100%"></div>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-2 italic"></div>
+                    </div>
+                </div>
+                
+                
+                <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                    <div class="glass rounded-xl p-4 text-center border border-pink-500/20">
+                        <div class="text-3xl mb-2">🎮</div>
+                        <div class="text-2xl font-bold text-pink-400">15</div>
+                        <div class="text-xs text-gray-400">Mini Oyun</div>
+                    </div>
+                    <div class="glass rounded-xl p-4 text-center border border-purple-500/20">
+                        <div class="text-3xl mb-2">🏆</div>
+                        <div class="text-2xl font-bold text-purple-400">9</div>
+                        <div class="text-xs text-gray-400">Başarım</div>
+                    </div>
+                    <div class="glass rounded-xl p-4 text-center border border-blue-500/20">
+                        <div class="text-3xl mb-2">⏱️</div>
+                        <div class="text-2xl font-bold text-blue-400">∞</div>
+                        <div class="text-xs text-gray-400">Oyun Süresi</div>
+                    </div>
+                    <div class="glass rounded-xl p-4 text-center border border-pink-500/20">
+                        <div class="text-3xl mb-2">💀</div>
+                        <div class="text-2xl font-bold text-pink-400">0</div>
+                        <div class="text-xs text-gray-400">Death Count</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="abilities" class="py-20 px-4">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="font-valorant text-4xl md:text-5xl text-center mb-16 clove-text-gradient glow-text reveal">
+                    twin moveset (sanirim)
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="ability-card neon-border reveal" style="transition-delay: 0.1s;">
+                        <div class="absolute top-4 right-4 text-gray-500 font-bold text-xl">Q</div>
+                        <div class="text-6xl mb-4 text-center float-3d"></div>
+                        <h3 class="font-valorant text-2xl text-center text-pink-400 mb-2">meddle</h3>
+                        <div class="w-16 h-1 bg-gradient-to-r from-pink-500 to-purple-500 mx-auto mb-4"></div>
+                        <p class="text-gray-300 text-center mb-2">damn tikla bakem neymis</p>
+                        <p class="text-xs text-gray-500 text-center italic">"slow em niggers"</p>
+                        <div class="mt-4 flex justify-center">
+                            <span class="achievement-badge">
+                                <i class="fas fa-clock"></i> 2s Slow
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="ability-card neon-border reveal" style="transition-delay: 0.2s;">
+                        <div class="absolute top-4 right-4 text-gray-500 font-bold text-xl">E</div>
+                        <div class="text-6xl mb-4 text-center float-3d" style="animation-delay: 0.5s;"></div>
+                        <h3 class="font-valorant text-2xl text-center text-purple-400 mb-2">pick-me-up</h3>
+                        <div class="w-16 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto mb-4"></div>
+                        <p class="text-gray-300 text-center mb-2">dusmanin hakkini verip can renewle twin</p>
+                        <p class="text-xs text-gray-500 text-center italic">"Mwah 💋"</p>
+                        <div class="mt-4 flex justify-center">
+                            <span class="achievement-badge">
+                                <i class="fas fa-heart"></i> +100 HP
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="ability-card neon-border reveal" style="transition-delay: 0.3s;">
+                        <div class="absolute top-4 right-4 text-gray-500 font-bold text-xl">C</div>
+                        <div class="text-6xl mb-4 text-center float-3d" style="animation-delay: 1s;">🌫️</div>
+                        <h3 class="font-valorant text-2xl text-center text-blue-400 mb-2">ruse</h3>
+                        <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-pink-500 mx-auto mb-4"></div>
+                        <p class="text-gray-300 text-center mb-2">tikla nigga</p>
+                        <p class="text-xs text-gray-500 text-center italic">"bi burdayim bi orda"</p>
+                        <div class="mt-4 flex justify-center">
+                            <span class="achievement-badge">
+                                <i class="fas fa-eye-slash"></i> Invisible
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="ability-card neon-border border-pink-500/50 max-w-2xl mx-auto reveal" style="background: linear-gradient(135deg, rgba(255,0,110,0.1), rgba(131,56,236,0.1));">
+                    <div class="absolute top-4 right-4 text-pink-500 font-bold text-2xl animate-pulse">X</div>
+                    <div class="text-center">
+                        <div class="text-6xl mb-4 animate-bounce">👻</div>
+                        <h3 class="font-valorant text-3xl text-pink-400 mb-2 glow-text">not dead yet</h3>
+                        <p class="text-gray-300 mb-4">ultini acmak icin alttaki butona tikla bakem</p>
+                        <div class="flex justify-center gap-4 mb-4">
+                            <span class="achievement-badge">
+                                <i class="fas fa-skull"></i> Immortal
+                            </span>
+                            <span class="achievement-badge">
+                                <i class="fas fa-infinity"></i> ∞ Duration
+                            </span>
+                        </div>
+                        <button class="btn-clove text-white font-bold py-3 px-8 rounded-full font-valorant mt-4" onclick="activateUltimate()">
+                            <i class="fas fa-bolt mr-2"></i> tikla bana
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="timeline" class="py-20 px-4">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="font-valorant text-4xl md:text-5xl text-center mb-16 clove-text-gradient glow-text reveal">
+                    good old twin memories
+                </h2>
+                
+                <div class="timeline reveal">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="text-pink-400 font-bold mb-1">ilk karsilasma</div>
+                            <div class="text-2xl mb-2">🎮</div>
+                            <p class="text-gray-300 text-sm">ilk tsbde vcde bulusmamiz</p>
+                            <p class="text-xs text-gray-500 italic mt-2">"ilk bim el arabasinda twin olma"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="background: #8338ec; box-shadow: 0 0 20px #8338ec;"></div>
+                        <div class="timeline-content">
+                            <div class="text-purple-400 font-bold mb-1">being twins</div>
+                            <div class="text-2xl mb-2">🦋</div>
+                            <p class="text-gray-300 text-sm">kokbloxtan valoya gecis</p>
+                            <p class="text-xs text-gray-500 italic mt-2">"Two souls, one path"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="background: #3a86ff; box-shadow: 0 0 20px #3a86ff;"></div>
+                        <div class="timeline-content">
+                            <div class="text-blue-400 font-bold mb-1">İlk Zafer</div>
+                            <div class="text-2xl mb-2">🏆</div>
+                            <p class="text-gray-300 text-sm">first win together</p>
+                            <p class="text-xs text-gray-500 italic mt-2">"DONT PLAY ODIN PLAY VANDAL"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="background: #ff006e; box-shadow: 0 0 20px #ff006e;"></div>
+                        <div class="timeline-content">
+                            <div class="text-pink-400 font-bold mb-1">Bugün</div>
+                            <div class="text-2xl mb-2">🎂</div>
+                            <p class="text-gray-300 text-sm">Level +1 - twin olarak devam</p>
+                            <p class="text-xs text-gray-500 italic mt-2">"i hoep so"</p>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="quote-box reveal mt-12">
+                    <p class="text-xl italic text-gray-300 mb-4">
+                        "boyun agrisi 67 mango tuff"
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <span class="text-pink-400 font-valorant">- me</span>
+                        <span class="text-2xl">🦋</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="games" class="py-20 px-4">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="font-valorant text-4xl md:text-5xl text-center mb-4 clove-text-gradient glow-text reveal">
+                    twin buyutme yeri (tytden korkuyorum)
+                </h2>
+                <p class="text-center text-gray-400 mb-16 reveal">15 ass games waitin u twin</p>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">kebelek avi</h3>
+                        <p class="text-gray-400 mb-4">kebelekleri yakala bakalim hadi (u got 30 secs)</p>
+                        <div class="flex justify-center gap-8 text-xl">
+                            <span class="neon-text-pink">Skor: <span id="hunt-score">0</span></span>
+                            <span class="neon-text-purple">Süre: <span id="hunt-time">30</span>s</span>
+                        </div>
+                    </div>
+                    <div class="hunt-area relative h-96 bg-gradient-to-br from-purple-900/20 via-pink-900/20 to-blue-900/20 rounded-xl border-2 border-pink-500/30 overflow-hidden cursor-crosshair" id="hunt-area">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm" id="hunt-overlay">
+                            <button class="btn-clove text-white font-bold py-4 px-8 rounded-full text-lg font-valorant neon-border" onclick="startHunt()">
+                                <i class="fas fa-play mr-2"></i> basla twinn
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">tas kagit makas</h3>
+                        <div class="flex justify-center gap-8 text-xl mt-4">
+                            <span class="neon-text-pink">u: <span id="rps-wins">0</span></span>
+                            <span class="neon-text-purple">twin(npc): <span id="rps-losses">0</span></span>
+                        </div>
+                    </div>
+                    <div class="flex justify-center mb-6 relative z-10 gap-4">
+                        <button class="w-24 h-24 rounded-full bg-gradient-to-br from-pink-600 to-purple-600 border-4 border-transparent hover:border-white transition-all transform hover:scale-110 text-4xl shadow-lg shadow-pink-500/30" onclick="playRPS('rock')">✊</button>
+                        <button class="w-24 h-24 rounded-full bg-gradient-to-br from-purple-600 to-blue-600 border-4 border-transparent hover:border-white transition-all transform hover:scale-110 text-4xl shadow-lg shadow-purple-500/30" onclick="playRPS('paper')">✋</button>
+                        <button class="w-24 h-24 rounded-full bg-gradient-to-br from-blue-600 to-pink-600 border-4 border-transparent hover:border-white transition-all transform hover:scale-110 text-4xl shadow-lg shadow-blue-500/30" onclick="playRPS('scissors')">✌️</button>
+                    </div>
+                    <div id="rps-result" class="text-center text-xl font-bold min-h-[2rem] neon-text-purple relative z-10"></div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">slot</h3>
+                        <p class="text-gray-400">LETS GO GAMBLIINNNGGGGGGGGGGGGGGGGGG!!</p>
+                    </div>
+                    <div class="flex justify-center mb-6 relative z-10 gap-4" id="slot-container">
+                        <div class="w-24 h-24 md:w-32 md:h-32 rounded-2xl bg-black/50 border-4 border-pink-500/50 flex items-center justify-center text-5xl shadow-lg shadow-pink-500/20" id="slot-1">❓</div>
+                        <div class="w-24 h-24 md:w-32 md:h-32 rounded-2xl bg-black/50 border-4 border-purple-500/50 flex items-center justify-center text-5xl shadow-lg shadow-purple-500/20" id="slot-2">❓</div>
+                        <div class="w-24 h-24 md:w-32 md:h-32 rounded-2xl bg-black/50 border-4 border-blue-500/50 flex items-center justify-center text-5xl shadow-lg shadow-blue-500/20" id="slot-3">❓</div>
+                    </div>
+                    <div class="text-center relative z-10">
+                        <button class="btn-clove text-white font-bold py-3 px-8 rounded-full font-valorant neon-border" onclick="spinSlot()">
+                            <i class="fas fa-sync-alt mr-2 animate-spin"></i> DÖNDÜR
+                        </button>
+                    </div>
+                    <div id="slot-result" class="text-center mt-4 text-xl font-bold neon-text-pink relative z-10 min-h-[2rem]"></div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">hafıza oyunu</h3>
+                        <p class="text-gray-400 mb-2">eslesen kartlari buluon iste</p>
+                        <span class="neon-text-pink">Hamle: <span id="memory-moves">0</span></span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-3 max-w-md mx-auto relative z-10" id="memory-grid"></div>
+                    <div class="text-center mt-6 relative z-10">
+                        <button class="btn-clove text-white font-bold py-2 px-6 rounded-full neon-border" onclick="initMemory()">
+                            <i class="fas fa-redo mr-2"></i> Yeni Oyun
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">kebelege tikla</h3>
+                        <p class="text-gray-400">lets see how fast ur hand twin</p>
+                        <div class="text-5xl font-bold neon-text-pink mt-4" id="clicker-count">0</div>
+                    </div>
+                    <button class="w-48 h-48 rounded-full bg-gradient-to-br from-pink-600 via-purple-600 to-blue-600 text-6xl shadow-2xl shadow-pink-500/50 transform transition-transform active:scale-90 hover:scale-105 relative z-10 mx-auto block" id="clicker-btn" onclick="doClick()">
+                        🦋
+                    </button>
+                    <div class="text-center mt-6 relative z-10">
+                        <button class="glass text-white py-2 px-4 rounded-full text-sm border border-pink-500/50 hover:border-pink-500 transition-all" onclick="resetClicker()">Sıfırla</button>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">akilda tutma oyunu (i thibk)</h3>
+                        <p class="text-gray-400">sirayi takip et takip et</p>
+                        <div class="neon-text-purple mt-2 text-xl">Seviye: <span id="pattern-level">1</span></div>
+                    </div>
+                    <div class="flex justify-center mb-6 relative z-10 gap-4">
+                        <button class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-pink-600 hover:brightness-125 transition-all transform hover:scale-105 shadow-lg shadow-pink-500/30" id="pat-0" onclick="handlePattern(0)"></button>
+                        <button class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-purple-600 hover:brightness-125 transition-all transform hover:scale-105 shadow-lg shadow-purple-500/30" id="pat-1" onclick="handlePattern(1)"></button>
+                        <button class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-blue-600 hover:brightness-125 transition-all transform hover:scale-105 shadow-lg shadow-blue-500/30" id="pat-2" onclick="handlePattern(2)"></button>
+                        <button class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-orange-600 hover:brightness-125 transition-all transform hover:scale-105 shadow-lg shadow-orange-500/30" id="pat-3" onclick="handlePattern(3)"></button>
+                    </div>
+                    <div class="text-center relative z-10">
+                        <button class="btn-clove text-white font-bold py-2 px-6 rounded-full neon-border" id="pattern-start" onclick="startPattern()">
+                            <i class="fas fa-play mr-2"></i> basla artik
+                        </button>
+                    </div>
+                    <div id="pattern-status" class="text-center mt-4 text-lg font-bold neon-text-purple relative z-10 min-h-[2rem]"></div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">🔨 Kelebek Vurma</h3>
+                        <div class="neon-text-pink text-xl">skor: <span id="whack-score">0</span></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto relative z-10" id="whack-grid"></div>
+                    <div class="text-center mt-6 relative z-10">
+                        <button class="btn-clove text-white font-bold py-2 px-6 rounded-full neon-border" id="whack-start" onclick="startWhack()">
+                            <i class="fas fa-play mr-2"></i> basla nigga
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">balon patlatma</h3>
+                        <div class="neon-text-pink text-xl">skor: <span id="balloon-score">0</span></div>
+                    </div>
+                    <div class="relative h-64 overflow-hidden rounded-xl border-2 border-pink-500/30 bg-gradient-to-b from-blue-900/20 via-purple-900/20 to-pink-900/20" id="balloon-area">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm" id="balloon-overlay">
+                            <button class="btn-clove text-white font-bold py-3 px-8 rounded-full neon-border" onclick="startBalloon()">
+                                <i class="fas fa-play mr-2"></i> BASLAAAAAAAA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">hizli yazma</h3>
+                        <div class="neon-text-purple text-xl">WPM: <span id="typing-wpm">0</span></div>
+                    </div>
+                    <div class="bg-black/50 rounded-xl p-6 mb-4 border border-pink-500/30 relative z-10">
+                        <div class="text-2xl md:text-3xl text-center font-valorant tracking-wider min-h-[80px] flex items-center justify-center" id="typing-display">BAŞLA'ya tıkla</div>
+                    </div>
+                    <div class="text-center relative z-10">
+                        <button class="btn-clove text-white font-bold py-2 px-6 rounded-full neon-border" onclick="startTyping()">
+                            <i class="fas fa-play mr-2"></i> basla hemen hadi
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink"> refleks testi (lwk zor)</h3>
+                        <div class="neon-text-purple text-xl">Ortalama: <span id="reaction-avg">0</span>ms</div>
+                    </div>
+                    <div class="w-full h-48 rounded-2xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center cursor-pointer transition-all duration-100 select-none font-valorant text-xl uppercase tracking-wider shadow-lg" id="reaction-box" onclick="handleReaction()">
+                        <span id="reaction-text">baslamak icin tıkla</span>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">🔢 Sayı Avı</h3>
+                        <p class="text-gray-400">1'den 25'e sirayla tikla bakalim</p>
+                        <div class="flex justify-center gap-6 mt-2">
+                            <span class="neon-text-pink">Sonraki: <span id="number-next">1</span></span>
+                            <span class="neon-text-purple">Süre: <span id="number-time">0</span>s</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-5 gap-2 max-w-md mx-auto relative z-10" id="number-grid"></div>
+                    <div class="text-center mt-6 relative z-10">
+                        <button class="btn-clove text-white font-bold py-2 px-6 rounded-full neon-border" onclick="startNumberHunt()">
+                            <i class="fas fa-play mr-2"></i> basla
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">kacma oyunu</h3>
+                        <p class="text-gray-400">← → ok tuslarıyla hareket et</p>
+                        <div class="neon-text-pink text-xl">Skor: <span id="dodge-score">0</span></div>
+                    </div>
+                    <div class="relative h-72 rounded-2xl overflow-hidden border-2 border-purple-500/30 bg-gradient-to-b from-black/50 to-purple-900/20" id="dodge-area">
+                        <div class="absolute w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 bottom-4 left-1/2 transform -translate-x-1/2 shadow-lg shadow-pink-500/50 z-10" id="dodge-player"></div>
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-20" id="dodge-overlay">
+                            <button class="btn-clove text-white font-bold py-3 px-8 rounded-full neon-border" onclick="startDodge()">
+                                <i class="fas fa-play mr-2"></i> gooooo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">valo oncesi aim isindirma</h3>
+                        <div class="flex justify-center gap-6">
+                            <span class="neon-text-pink">Skor: <span id="aim-score">0</span></span>
+                            <span class="neon-text-purple">Süre: <span id="aim-time">15</span>s</span>
+                        </div>
+                    </div>
+                    <div class="relative h-72 rounded-2xl overflow-hidden border-2 border-green-500/30 bg-gradient-to-br from-purple-900/30 to-black/50 cursor-crosshair" id="aim-area">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-20" id="aim-overlay">
+                            <button class="btn-clove text-white font-bold py-3 px-8 rounded-full neon-border" onclick="startAim()">
+                                <i class="fas fa-play mr-2"></i> baslaa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">matamatikl yarismasi</h3>
+                        <div class="flex justify-center gap-6">
+                            <span class="neon-text-pink">Skor: <span id="math-score">0</span></span>
+                            <span class="neon-text-purple">Seri: <span id="math-streak">0</span></span>
+                        </div>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-valorant text-center text-pink-400 mb-6 drop-shadow-lg" id="math-display">rdy?</div>
+                    <div class="text-center relative z-10">
+                        <input type="number" class="bg-black/50 border-2 border-pink-500/50 rounded-xl px-6 py-3 text-2xl text-center text-white font-valorant w-40 focus:outline-none focus:border-pink-500 focus:shadow-lg focus:shadow-pink-500/30 transition-all" id="math-input" placeholder="?" onkeypress="checkMath(event)">
+                    </div>
+                    <div class="text-center mt-6 relative z-10">
+                        <button class="btn-clove text-white font-bold py-2 px-6 rounded-full neon-border" onclick="startMath()">
+                            <i class="fas fa-play mr-2"></i> go twin go!
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div class="game-container neon-border hover-lift reveal">
+                    <div class="text-center mb-6 relative z-10">
+                        <h3 class="font-valorant text-2xl text-pink-400 mb-2 neon-text-pink">🪙 yazi tura</h3>
+                        <div class="text-xl mb-4 font-valorant" id="coin-result">secimini yap bakalim.</div>
+                    </div>
+                    <div class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-yellow-400 via-yellow-300 to-yellow-500 border-4 border-yellow-600 mx-auto flex items-center justify-center text-5xl shadow-2xl shadow-yellow-500/30 cursor-pointer transform transition-transform hover:scale-110 relative z-10" id="coin" onclick="flipCoin()">
+                        🪙
+                    </div>
+                    <div class="text-center mt-8 relative z-10 flex justify-center gap-4">
+                        <button class="px-6 py-3 rounded-full border-2 border-pink-500/50 hover:border-pink-500 bg-black/30 hover:bg-pink-500/20 transition-all font-valorant" id="choice-heads" onclick="selectCoin('heads')">YAZI</button>
+                        <button class="px-6 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-500 bg-black/30 hover:bg-purple-500/20 transition-all font-valorant" id="choice-tails" onclick="selectCoin('tails')">TURA</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        
+        <section id="achievements" class="py-20 px-4">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="font-valorant text-4xl md:text-5xl text-center mb-16 clove-text-gradient glow-text reveal">
+                    twin basarimlari
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="achievements-list"></div>
+                
+                
+                <div class="mt-12 glass rounded-2xl p-6 border border-pink-500/30 reveal">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-valorant text-xl">Toplam İlerleme</span>
+                        <span class="text-pink-400 font-bold" id="achievement-progress">0%</span>
+                    </div>
+                    <div class="w-full h-4 bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 transition-all duration-500" id="achievement-bar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-center text-gray-400 mt-4 text-sm">basarimlari acmak icin gorevleri tamamla twinwinwin</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <footer class="py-20 px-4 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-pink-900/20 to-transparent"></div>
+            <div class="container mx-auto max-w-4xl relative z-10 text-center">
+                <div class="inline-block glass-strong px-10 py-8 rounded-3xl border border-pink-500/30 shadow-2xl shadow-pink-500/20 reveal">
+                    <div class="text-6xl mb-4 animate-bounce">🦋</div>
+                    <p class="text-2xl italic text-gray-300 mb-4 font-valorant">
+                        "i always got time for u twin."
+                    </p>
+                    <p class="text-pink-400 font-valorant text-xl mb-6">- Clove </p>
+                    <div class="flex justify-center gap-4 flex-wrap">
+                        <span class="achievement-badge">
+                            <i class="fas fa-code"></i> HTML/CSS/JS these are hard bradar
+                        </span>
+                        <span class="achievement-badge">
+                            <i class="fas fa-heart"></i> Made with Love
+                        </span>
+                        <span class="achievement-badge">
+                            <i class="fas fa-infinity"></i> sonsuz
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-gray-500 text-sm">
+                    <p class="mb-2">Made with pure %100 twin love 💝💝💝</p>
+                    <p class="text-xs italic">"kodun içine kazninmis"</p>
+                    <div class="mt-4 flex justify-center gap-4 text-2xl">
+                        <i class="fas fa-gamepad text-pink-500/50 hover:text-pink-500 transition-colors cursor-pointer"></i>
+                        <i class="fas fa-trophy text-purple-500/50 hover:text-purple-500 transition-colors cursor-pointer"></i>
+                        <i class="fas fa-butterfly text-blue-500/50 hover:text-blue-500 transition-colors cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    
+    <button class="music-toggle" id="music-toggle" onclick="toggleMusic()">
+        <i class="fas fa-music"></i>
+    </button>
+    
+    <div class="music-player" id="music-player">
+        <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
+                <i class="fas fa-music text-white"></i>
+            </div>
+            <div>
+                <div class="font-valorant text-sm text-white">2WORLDS</div>
+                <div class="text-xs text-gray-400">Madge</div>
+            </div>
+            <button class="ml-auto text-gray-400 hover:text-white" onclick="toggleMusic()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="w-full h-1 bg-gray-700 rounded-full overflow-hidden mb-2">
+            <div class="h-full bg-gradient-to-r from-pink-500 to-purple-500 w-1/3 animate-pulse"></div>
+        </div>
+        <div class="flex justify-between text-xs text-gray-400">
+            <span>1:24</span>
+            <span>3:45</span>
+        </div>
+        <div class="flex justify-center gap-4 mt-3">
+            <button class="text-gray-400 hover:text-pink-500 transition-colors"><i class="fas fa-backward"></i></button>
+            <button class="w-10 h-10 rounded-full bg-pink-500 flex items-center justify-center text-white hover:scale-110 transition-transform" id="play-btn" onclick="togglePlay()">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="text-gray-400 hover:text-pink-500 transition-colors"><i class="fas fa-forward"></i></button>
+        </div>
+    </div>
+
+    <script>
+        
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('tr-TR', { hour12: false });
+            document.getElementById('clock').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var loader = document.getElementById('loading-screen');
+                loader.style.opacity = '0';
+                setTimeout(function() {
+                    loader.style.display = 'none';
+                    unlockAchievement('ach-special');
+                    animateCounters();
+                }, 500);
+            }, 2000);
+        });
+
+        
+        const cursor = document.getElementById('cursor');
+        const cursorFollower = document.getElementById('cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+            
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX - 20 + 'px';
+                cursorFollower.style.top = e.clientY - 20 + 'px';
+            }, 100);
+        });
+        
+        document.querySelectorAll('a, button, .game-container').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+            
+            const navbar = document.getElementById('navbar');
+            if (winScroll > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const particleColors = ['#ff006e', '#8338ec', '#3a86ff', '#fb5607'];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 4 + 1;
+                this.speedX = Math.random() * 2 - 1;
+                this.speedY = Math.random() * 2 - 1;
+                this.color = particleColors[Math.floor(Math.random() * particleColors.length)];
+                this.life = 100;
+                this.opacity = Math.random() * 0.5 + 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= 0.2;
+                
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = (this.life / 100) * this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+                if (p.life <= 0) {
+                    const index = particles.indexOf(p);
+                    particles[index] = new Particle();
+                }
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target === 999 ? '∞' : target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        
+        let musicPlaying = false;
+        function toggleMusic() {
+            const player = document.getElementById('music-player');
+            player.classList.toggle('active');
+        }
+        
+        function togglePlay() {
+            const btn = document.getElementById('play-btn');
+            musicPlaying = !musicPlaying;
+            btn.innerHTML = musicPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+        }
+
+        
+        function activateUltimate() {
+            celebrate();
+            document.body.style.animation = 'rainbow 2s';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 2000);
+        }
+
+        
+        function celebrate() {
+            const colors = ['#ff006e', '#8338ec', '#3a86ff', '#fb5607', '#ffd700'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(confetti);
+                    
+                    const duration = Math.random() * 3 + 2;
+                    confetti.animate([
+                        { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    }).onfinish = () => confetti.remove();
+                }, i * 10);
+            }
+        }
+
+        
+        const achievements = [
+            { id: 'ach-special', icon: '👑', name: 'twin award.', desc: 'u became my twin', unlocked: false },
+            { id: 'ach-1', icon: '🦋', name: 'avci twin', desc: 'bitane kebelek yakala', unlocked: false },
+            { id: 'ach-2', icon: '🏆', name: 'usta twin', desc: '100 puan topla', unlocked: false },
+            { id: 'ach-3', icon: '🎰', name: 'sansli twin', desc: 'slotta 1 kez kazan', unlocked: false },
+            { id: 'ach-4', icon: '🧠', name: 'megamind twin', desc: '10 hamlede bitir', unlocked: false },
+            { id: 'ach-5', icon: '👆', name: 'fast twin', desc: '100 tıklama', unlocked: false },
+            { id: 'ach-6', icon: '⚡', name: 'refleks twin', desc: '200ms altında tepki', unlocked: false },
+            { id: 'ach-7', icon: '🔢', name: 'sayisalci twin', desc: '30 saniyede bitir', unlocked: false },
+            { id: 'ach-8', icon: '🎯', name: 'cross ayakta', desc: '10+ hedef vur', unlocked: false }
+        ];
+
+        function renderAchievements() {
+            const container = document.getElementById('achievements-list');
+            container.innerHTML = achievements.map(ach => `
+                <div class="glass rounded-xl p-4 border ${ach.unlocked ? 'border-pink-500/50' : 'border-gray-700'} flex items-center gap-4 transition-all hover:scale-105 ${ach.unlocked ? '' : 'opacity-50 grayscale'}" id="${ach.id}">
+                    <div class="text-4xl ${ach.unlocked ? 'animate-bounce' : ''}">${ach.icon}</div>
+                    <div>
+                        <div class="font-bold ${ach.unlocked ? 'text-pink-400' : 'text-gray-500'}">${ach.name}</div>
+                        <div class="text-sm text-gray-400">${ach.desc}</div>
+                    </div>
+                    ${ach.unlocked ? '<div class="ml-auto text-pink-500"><i class="fas fa-check-circle"></i></div>' : '<div class="ml-auto text-gray-600"><i class="fas fa-lock"></i></div>'}
+                </div>
+            `).join('');
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const unlocked = achievements.filter(a => a.unlocked).length;
+            const total = achievements.length;
+            const percent = Math.round((unlocked / total) * 100);
+            document.getElementById('achievement-progress').textContent = percent + '%';
+            document.getElementById('achievement-bar').style.width = percent + '%';
+        }
+
+        function unlockAchievement(id) {
+            const ach = achievements.find(a => a.id === id);
+            if (ach && !ach.unlocked) {
+                ach.unlocked = true;
+                renderAchievements();
+                
+                const notif = document.createElement('div');
+                notif.className = 'fixed top-24 right-4 bg-gradient-to-r from-pink-500 to-purple-600 p-4 rounded-xl shadow-2xl z-50 animate-bounce border border-white/20';
+                notif.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="text-3xl">${ach.icon}</div>
+                        <div>
+                            <div class="font-bold text-white text-lg">Başarım Açıldı!</div>
+                            <div class="text-white/80 text-sm">${ach.name}</div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(notif);
+                setTimeout(() => {
+                    notif.style.opacity = '0';
+                    notif.style.transform = 'translateX(100%)';
+                    setTimeout(() => notif.remove(), 300);
+                }, 3000);
+            }
+        }
+
+        renderAchievements();
+
+        
+        let huntScore = 0, huntTime = 30, huntTimer, huntSpawner, huntActive = false;
+
+        function startHunt() {
+            if (huntActive) return;
+            huntActive = true;
+            huntScore = 0;
+            huntTime = 30;
+            document.getElementById('hunt-score').textContent = '0';
+            document.getElementById('hunt-time').textContent = '30';
+            document.getElementById('hunt-overlay').style.display = 'none';
+            
+            huntTimer = setInterval(() => {
+                huntTime--;
+                document.getElementById('hunt-time').textContent = huntTime;
+                if (huntTime <= 0) endHunt();
+            }, 1000);
+            
+            huntSpawner = setInterval(spawnHuntButterfly, 800);
+            spawnHuntButterfly();
+            spawnHuntButterfly();
+        }
+
+        function spawnHuntButterfly() {
+            const area = document.getElementById('hunt-area');
+            const b = document.createElement('div');
+            b.className = 'absolute text-4xl cursor-pointer select-none transition-all hover:scale-150 filter drop-shadow-lg';
+            b.style.filter = 'drop-shadow(0 0 10px #ff006e)';
+            b.textContent = '🦋';
+            b.style.left = Math.random() * (area.offsetWidth - 50) + 'px';
+            b.style.top = Math.random() * (area.offsetHeight - 50) + 'px';
+            b.style.animation = 'float 3s ease-in-out infinite';
+            
+            b.onclick = function(e) {
+                e.stopPropagation();
+                if (!huntActive) return;
+                huntScore += 10;
+                document.getElementById('hunt-score').textContent = huntScore;
+                this.style.transform = 'scale(1.5) rotate(360deg)';
+                this.style.opacity = '0';
+                setTimeout(() => this.remove(), 200);
+                
+                if (huntScore >= 10) unlockAchievement('ach-1');
+                if (huntScore >= 100) unlockAchievement('ach-2');
+            };
+            
+            area.appendChild(b);
+            setTimeout(() => {
+                if (b.parentNode) {
+                    b.style.opacity = '0';
+                    setTimeout(() => b.remove(), 200);
+                }
+            }, 3000);
+        }
+
+        function endHunt() {
+            huntActive = false;
+            clearInterval(huntTimer);
+            clearInterval(huntSpawner);
+            alert('ggwppp  Skorun: ' + huntScore);
+            document.getElementById('hunt-overlay').style.display = 'flex';
+            document.querySelectorAll('#hunt-area > div:not(#hunt-overlay)').forEach(b => b.remove());
+        }
+
+        
+        let rpsWins = 0, rpsLosses = 0;
+
+        function playRPS(player) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const emojis = { rock: '✊', paper: '✋', scissors: '✌️' };
+            const computer = choices[Math.floor(Math.random() * 3)];
+            
+            let result = '';
+            const resultDiv = document.getElementById('rps-result');
+            
+            if (player === computer) {
+                result = `dayum berabere ${emojis[player]}`;
+                resultDiv.style.color = '#ffd700';
+            } else if (
+                (player === 'rock' && computer === 'scissors') ||
+                (player === 'paper' && computer === 'rock') ||
+                (player === 'scissors' && computer === 'paper')
+            ) {
+                result = `damnn kazandin. ${emojis[player]} > ${emojis[computer]}`;
+                resultDiv.style.color = '#00ff00';
+                rpsWins++;
+                document.getElementById('rps-wins').textContent = rpsWins;
+                celebrate();
+            } else {
+                result = `ezz kaybettin ${emojis[computer]} > ${emojis[player]}`;
+                resultDiv.style.color = '#ff006e';
+                rpsLosses++;
+                document.getElementById('rps-losses').textContent = rpsLosses;
+            }
+            
+            resultDiv.textContent = result;
+            resultDiv.classList.add('animate-bounce');
+            setTimeout(() => resultDiv.classList.remove('animate-bounce'), 1000);
+        }
+
+        
+        const slotSymbols = ['🦋', '☠️', '⚡', '🌫️', '✨', '🎂'];
+
+        function spinSlot() {
+            const slots = [document.getElementById('slot-1'), document.getElementById('slot-2'), document.getElementById('slot-3')];
+            const results = [];
+            const spinBtn = document.querySelector('button[onclick="spinSlot()"]');
+            spinBtn.disabled = true;
+            
+            slots.forEach((slot, i) => {
+                let spins = 0;
+                const maxSpins = 15 + i * 5;
+                const interval = setInterval(() => {
+                    slot.textContent = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+                    slot.style.transform = 'scale(0.9)';
+                    setTimeout(() => slot.style.transform = 'scale(1)', 50);
+                    spins++;
+                    if (spins >= maxSpins) {
+                        clearInterval(interval);
+                        results[i] = slot.textContent;
+                        if (results.filter(r => r).length === 3) {
+                            checkSlot(results);
+                            spinBtn.disabled = false;
+                        }
+                    }
+                }, 100);
+            });
+        }
+
+        function checkSlot(results) {
+            const resultDiv = document.getElementById('slot-result');
+            if (results[0] === results[1] && results[1] === results[2]) {
+                resultDiv.textContent = 'JACPOOOOOOOOOOOOOOOOOOOOOOOOOOT!!!';
+                resultDiv.style.color = '#00ff00';
+                resultDiv.style.textShadow = '0 0 20px #00ff00';
+                unlockAchievement('ach-3');
+                celebrate();
+            } else if (results[0] === results[1] || results[1] === results[2] || results[0] === results[2]) {
+                resultDiv.textContent = 'aww dang it!';
+                resultDiv.style.color = '#ffd700';
+            } else {
+                resultDiv.textContent = 'aww dang it!';
+                resultDiv.style.color = '#ff006e';
+            }
+        }
+
+        
+        const memoryEmojis = ['🦋', '☠️', '⚡', '🌫️', '✨', '🎂', '👻', '💝'];
+        let memoryCards = [], memoryFlipped = [], memoryMatched = 0, memoryMoves = 0;
+
+        function initMemory() {
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = '';
+            memoryFlipped = [];
+            memoryMatched = 0;
+            memoryMoves = 0;
+            document.getElementById('memory-moves').textContent = '0';
+            
+            const cards = [...memoryEmojis, ...memoryEmojis].sort(() => Math.random() - 0.5);
+            
+            cards.forEach((emoji, i) => {
+                const card = document.createElement('div');
+                card.className = 'aspect-square bg-gradient-to-br from-purple-900/50 to-pink-900/50 rounded-xl border-2 border-pink-500/30 flex items-center justify-center text-3xl cursor-pointer transition-all hover:scale-105 hover:border-pink-500';
+                card.dataset.emoji = emoji;
+                card.dataset.index = i;
+                card.onclick = () => flipMemory(card);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipMemory(card) {
+            if (memoryFlipped.length >= 2 || card.textContent || card.classList.contains('matched')) return;
+            
+            card.textContent = card.dataset.emoji;
+            card.classList.add('bg-pink-600', 'border-pink-500');
+            memoryFlipped.push(card);
+            
+            if (memoryFlipped.length === 2) {
+                memoryMoves++;
+                document.getElementById('memory-moves').textContent = memoryMoves;
+                
+                if (memoryFlipped[0].dataset.emoji === memoryFlipped[1].dataset.emoji) {
+                    memoryFlipped.forEach(c => {
+                        c.classList.remove('bg-pink-600');
+                        c.classList.add('bg-green-600', 'matched', 'animate-pulse');
+                    });
+                    memoryMatched++;
+                    memoryFlipped = [];
+                    
+                    if (memoryMatched === 8) {
+                        setTimeout(() => {
+                            alert('helal la ' + memoryMoves + ' hamlede bitirmissin idare eder');
+                            if (memoryMoves <= 16) unlockAchievement('ach-4');
+                        }, 500);
+                    }
+                } else {
+                    setTimeout(() => {
+                        memoryFlipped.forEach(c => {
+                            c.textContent = '';
+                            c.classList.remove('bg-pink-600', 'border-pink-500');
+                        });
+                        memoryFlipped = [];
+                    }, 1000);
+                }
+            }
+        }
+
+        initMemory();
+
+        
+        let clickCount = 0;
+
+        function doClick() {
+            clickCount++;
+            document.getElementById('clicker-count').textContent = clickCount;
+            const btn = document.getElementById('clicker-btn');
+            btn.style.transform = 'scale(0.9)';
+            setTimeout(() => btn.style.transform = 'scale(1)', 100);
+            
+            const float = document.createElement('div');
+            float.textContent = '+1';
+            float.className = 'absolute text-pink-400 font-bold text-xl pointer-events-none';
+            float.style.left = '50%';
+            float.style.top = '50%';
+            float.style.transform = 'translate(-50%, -50%)';
+            btn.appendChild(float);
+            
+            float.animate([
+                { transform: 'translate(-50%, -50%)', opacity: 1 },
+                { transform: 'translate(-50%, -100px)', opacity: 0 }
+            ], {
+                duration: 500,
+                easing: 'ease-out'
+            }).onfinish = () => float.remove();
+            
+            if (clickCount >= 100) unlockAchievement('ach-5');
+        }
+
+        function resetClicker() {
+            clickCount = 0;
+            document.getElementById('clicker-count').textContent = '0';
+        }
+
+        
+        let patternSeq = [], patternPlayer = [], patternLevel = 1, patternActive = false;
+
+        function startPattern() {
+            patternSeq = [];
+            patternPlayer = [];
+            patternLevel = 1;
+            document.getElementById('pattern-level').textContent = '1';
+            document.getElementById('pattern-start').style.display = 'none';
+            document.getElementById('pattern-status').textContent = 'iyi izle he';
+            nextPattern();
+        }
+
+        function nextPattern() {
+            patternPlayer = [];
+            patternSeq.push(Math.floor(Math.random() * 4));
+            playPattern();
+        }
+
+        function playPattern() {
+            patternActive = true;
+            let i = 0;
+            const interval = setInterval(() => {
+                flashPattern(patternSeq[i]);
+                i++;
+                if (i >= patternSeq.length) {
+                    clearInterval(interval);
+                    patternActive = false;
+                    document.getElementById('pattern-status').textContent = 'sen yap simdi';
+                }
+            }, 600);
+        }
+
+        function flashPattern(idx) {
+            const btn = document.getElementById('pat-' + idx);
+            const original = btn.style.filter;
+            btn.style.filter = 'brightness(2) drop-shadow(0 0 20px white)';
+            btn.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                btn.style.filter = original;
+                btn.style.transform = 'scale(1)';
+            }, 300);
+        }
+
+        function handlePattern(idx) {
+            if (patternActive) return;
+            flashPattern(idx);
+            patternPlayer.push(idx);
+            
+            if (patternPlayer[patternPlayer.length - 1] !== patternSeq[patternPlayer.length - 1]) {
+                document.getElementById('pattern-status').textContent = 'Yanlış! Tekrar dene.';
+                document.getElementById('pattern-status').style.color = '#ff006e';
+                document.getElementById('pattern-start').style.display = 'inline-block';
+                patternSeq = [];
+                return;
+            }
+            
+            if (patternPlayer.length === patternSeq.length) {
+                patternLevel++;
+                document.getElementById('pattern-level').textContent = patternLevel;
+                document.getElementById('pattern-status').textContent = 'Harika!';
+                document.getElementById('pattern-status').style.color = '#00ff00';
+                setTimeout(nextPattern, 800);
+            }
+        }
+
+        
+        let whackScore = 0, whackTimer, whackActiveMole = -1, whackGameActive = false;
+
+        function initWhack() {
+            const grid = document.getElementById('whack-grid');
+            grid.innerHTML = '';
+            for (let i = 0; i < 9; i++) {
+                const hole = document.createElement('div');
+                hole.className = 'aspect-square rounded-full bg-gradient-to-br from-gray-800 to-black border-4 border-purple-500/30 flex items-center justify-center cursor-pointer transition-all hover:border-purple-500 relative overflow-hidden';
+                hole.innerHTML = `<div class="absolute text-4xl transition-all duration-200 transform translate-y-full" id="mole-${i}">🦋</div>`;
+                hole.onclick = () => hitMole(i);
+                grid.appendChild(hole);
+            }
+        }
+
+        initWhack();
+
+        function startWhack() {
+            if (whackGameActive) return;
+            whackGameActive = true;
+            whackScore = 0;
+            document.getElementById('whack-score').textContent = '0';
+            document.getElementById('whack-start').style.display = 'none';
+            
+            whackTimer = setInterval(() => {
+                if (whackActiveMole >= 0) {
+                    document.getElementById('mole-' + whackActiveMole).style.transform = 'translateY(100%)';
+                }
+                whackActiveMole = Math.floor(Math.random() * 9);
+                const mole = document.getElementById('mole-' + whackActiveMole);
+                mole.style.transform = 'translateY(0)';
+                mole.classList.add('animate-bounce');
+                
+                setTimeout(() => {
+                    if (whackActiveMole >= 0) {
+                        document.getElementById('mole-' + whackActiveMole).style.transform = 'translateY(100%)';
+                        document.getElementById('mole-' + whackActiveMole).classList.remove('animate-bounce');
+                    }
+                }, 800);
+            }, 1000);
+            
+            setTimeout(endWhack, 30000);
+        }
+
+        function hitMole(idx) {
+            if (!whackGameActive || idx !== whackActiveMole) return;
+            whackScore += 10;
+            document.getElementById('whack-score').textContent = whackScore;
+            const mole = document.getElementById('mole-' + whackActiveMole);
+            mole.style.transform = 'translateY(100%) scale(1.5)';
+            mole.classList.remove('animate-bounce');
+            whackActiveMole = -1;
+        }
+
+        function endWhack() {
+            whackGameActive = false;
+            clearInterval(whackTimer);
+            if (whackActiveMole >= 0) {
+                document.getElementById('mole-' + whackActiveMole).style.transform = 'translateY(100%)';
+            }
+            alert('Oyun bitti! Skorun: ' + whackScore);
+            document.getElementById('whack-start').style.display = 'inline-block';
+        }
+
+        
+        let balloonScore = 0, balloonTimer, balloonActive = false;
+
+        function startBalloon() {
+            if (balloonActive) return;
+            balloonActive = true;
+            balloonScore = 0;
+            document.getElementById('balloon-score').textContent = '0';
+            document.getElementById('balloon-overlay').style.display = 'none';
+            
+            balloonTimer = setInterval(() => {
+                const area = document.getElementById('balloon-area');
+                const balloon = document.createElement('div');
+                balloon.className = 'absolute text-4xl cursor-pointer select-none';
+                balloon.textContent = ['🎈', '🎉', '🎊', '🦋'][Math.floor(Math.random() * 4)];
+                balloon.style.left = Math.random() * (area.offsetWidth - 40) + 'px';
+                balloon.style.bottom = '-50px';
+                balloon.style.filter = 'drop-shadow(0 0 10px #ff006e)';
+                
+                balloon.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 0 },
+                    { opacity: 1, offset: 0.1 },
+                    { transform: `translateY(-${area.offsetHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 4000,
+                    easing: 'linear'
+                }).onfinish = () => balloon.remove();
+                
+                balloon.onclick = function() {
+                    balloonScore += 5;
+                    document.getElementById('balloon-score').textContent = balloonScore;
+                    this.style.transform = 'scale(1.5)';
+                    this.style.opacity = '0';
+                    setTimeout(() => this.remove(), 200);
+                };
+                
+                area.appendChild(balloon);
+            }, 600);
+            
+            setTimeout(endBalloon, 30000);
+        }
+
+        function endBalloon() {
+            balloonActive = false;
+            clearInterval(balloonTimer);
+            alert('Oyun bitti! Skorun: ' + balloonScore);
+            document.getElementById('balloon-overlay').style.display = 'flex';
+            document.querySelectorAll('#balloon-area > div:not(#balloon-overlay)').forEach(b => b.remove());
+        }
+
+        
+        const typingTexts = [
+            "twininGoatedSmokeleriVar",
+            "notDeadYet",
+            "winwinwinTwin",
+            "meddleWithTheBest",
+            "pickMeUpBaby"
+        ];
+        let typingTarget = '', typingIdx = 0, typingStart = 0;
+
+        function startTyping() {
+            typingTarget = typingTexts[Math.floor(Math.random() * typingTexts.length)];
+            typingIdx = 0;
+            typingStart = Date.now();
+            updateTypingDisplay();
+            document.addEventListener('keydown', handleTyping);
+            document.getElementById('typing-display').focus();
+        }
+
+        function updateTypingDisplay() {
+            const display = document.getElementById('typing-display');
+            display.innerHTML = typingTarget.split('').map((char, i) => {
+                if (i < typingIdx) return `<span class="text-green-400 drop-shadow-lg">${char}</span>`;
+                if (i === typingIdx) return `<span class="bg-pink-500/50 text-white px-1 rounded animate-pulse">${char}</span>`;
+                return `<span class="text-gray-500">${char}</span>`;
+            }).join('');
+        }
+
+        function handleTyping(e) {
+            if (typingIdx >= typingTarget.length) return;
+            
+            if (e.key === typingTarget[typingIdx]) {
+                typingIdx++;
+                updateTypingDisplay();
+                
+                if (typingIdx === typingTarget.length) {
+                    const time = (Date.now() - typingStart) / 1000 / 60;
+                    const wpm = Math.round((typingTarget.length / 5) / time);
+                    document.getElementById('typing-wpm').textContent = wpm;
+                    document.removeEventListener('keydown', handleTyping);
+                    
+                    const display = document.getElementById('typing-display');
+                    display.innerHTML = `<span class="text-green-400 text-2xl">Tebrikler! WPM: ${wpm}</span>`;
+                }
+            } else {
+                const display = document.getElementById('typing-display');
+                display.style.animation = 'shake 0.3s';
+                setTimeout(() => display.style.animation = '', 300);
+            }
+        }
+
+        
+        let reactionState = 'waiting', reactionStartTime = 0, reactionTimes = [], reactionTimeout;
+
+        function handleReaction() {
+            const box = document.getElementById('reaction-box');
+            const text = document.getElementById('reaction-text');
+            
+            if (reactionState === 'waiting') {
+                reactionState = 'ready';
+                text.textContent = 'Bekle...';
+                box.className = 'w-full h-48 rounded-2xl bg-red-600 flex items-center justify-center cursor-pointer transition-all duration-100 select-none font-valorant text-xl uppercase tracking-wider shadow-lg';
+                
+                const delay = 1000 + Math.random() * 3000;
+                reactionTimeout = setTimeout(() => {
+                    reactionState = 'go';
+                    box.className = 'w-full h-48 rounded-2xl bg-green-500 flex items-center justify-center cursor-pointer transition-all duration-100 select-none font-valorant text-xl uppercase tracking-wider shadow-lg shadow-green-500/50 animate-pulse';
+                    text.textContent = 'ŞİMDİ!';
+                    reactionStartTime = Date.now();
+                }, delay);
+                
+            } else if (reactionState === 'ready') {
+                clearTimeout(reactionTimeout);
+                reactionState = 'waiting';
+                text.textContent = 'Erken tıkladın!';
+                box.className = 'w-full h-48 rounded-2xl bg-red-800 flex items-center justify-center cursor-pointer transition-all duration-100 select-none font-valorant text-xl uppercase tracking-wider shadow-lg';
+                
+            } else if (reactionState === 'go') {
+                const time = Date.now() - reactionStartTime;
+                reactionTimes.push(time);
+                const avg = Math.round(reactionTimes.reduce((a,b) => a+b, 0) / reactionTimes.length);
+                document.getElementById('reaction-avg').textContent = avg;
+                
+                text.textContent = time + 'ms';
+                reactionState = 'waiting';
+                box.className = 'w-full h-48 rounded-2xl bg-gradient-to-br from-green-600 to-green-800 flex items-center justify-center cursor-pointer transition-all duration-100 select-none font-valorant text-xl uppercase tracking-wider shadow-lg';
+                
+                if (time < 250) unlockAchievement('ach-6');
+            }
+        }
+
+       
+        let numberCurrent = 1, numberTime = 0, numberTimer, numberActive = false;
+
+        function startNumberHunt() {
+            const grid = document.getElementById('number-grid');
+            grid.innerHTML = '';
+            numberCurrent = 1;
+            numberTime = 0;
+            numberActive = true;
+            document.getElementById('number-next').textContent = '1';
+            document.getElementById('number-time').textContent = '0';
+            
+            const nums = Array.from({length: 25}, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+            
+            nums.forEach(num => {
+                const cell = document.createElement('div');
+                cell.className = 'aspect-square bg-gradient-to-br from-purple-900/50 to-pink-900/50 rounded-lg border-2 border-pink-500/30 flex items-center justify-center text-lg font-bold font-valorant cursor-pointer transition-all hover:scale-110 hover:border-pink-500';
+                cell.textContent = num;
+                cell.onclick = () => {
+                    if (!numberActive) return;
+                    if (num === numberCurrent) {
+                        cell.classList.remove('from-purple-900/50', 'to-pink-900/50');
+                        cell.classList.add('bg-green-600', 'border-green-500', 'animate-pulse');
+                        numberCurrent++;
+                        document.getElementById('number-next').textContent = numberCurrent;
+                        if (numberCurrent > 25) endNumberHunt();
+                    } else {
+                        cell.style.animation = 'shake 0.3s';
+                        setTimeout(() => cell.style.animation = '', 300);
+                    }
+                };
+                grid.appendChild(cell);
+            });
+            
+            numberTimer = setInterval(() => {
+                numberTime++;
+                document.getElementById('number-time').textContent = numberTime;
+            }, 1000);
+        }
+
+        function endNumberHunt() {
+            numberActive = false;
+            clearInterval(numberTimer);
+            alert('Tebrikler! Süre: ' + numberTime + ' saniye');
+            if (numberTime <= 30) unlockAchievement('ach-7');
+        }
+
+        
+        let dodgeScore = 0, dodgeActive = false, dodgeX = 50, dodgeObstacles = [], dodgeInterval, dodgeSpeed = 0;
+
+        function startDodge() {
+            if (dodgeActive) return;
+            dodgeActive = true;
+            dodgeScore = 0;
+            dodgeX = 50;
+            document.getElementById('dodge-score').textContent = '0';
+            document.getElementById('dodge-overlay').style.display = 'none';
+            document.getElementById('dodge-player').style.left = '50%';
+            
+            document.addEventListener('keydown', moveDodgePlayer);
+            dodgeInterval = setInterval(updateDodge, 50);
+            setTimeout(endDodge, 30000);
+        }
+
+        function moveDodgePlayer(e) {
+            if (!dodgeActive) return;
+            const player = document.getElementById('dodge-player');
+            if (e.key === 'ArrowLeft' && dodgeX > 5) {
+                dodgeX -= 5;
+                player.style.transform = 'translateX(-50%) rotate(-15deg)';
+            }
+            if (e.key === 'ArrowRight' && dodgeX < 95) {
+                dodgeX += 5;
+                player.style.transform = 'translateX(-50%) rotate(15deg)';
+            }
+            player.style.left = dodgeX + '%';
+            setTimeout(() => {
+                player.style.transform = 'translateX(-50%) rotate(0deg)';
+            }, 200);
+        }
+
+        function updateDodge() {
+            if (!dodgeActive) return;
+            const area = document.getElementById('dodge-area');
+            
+            if (Math.random() < 0.03) {
+                const obs = document.createElement('div');
+                obs.className = 'absolute w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg shadow-lg shadow-purple-500/50';
+                obs.style.left = Math.random() * 90 + '%';
+                obs.style.top = '-40px';
+                area.appendChild(obs);
+                dodgeObstacles.push({el: obs, y: -40});
+            }
+            
+            const playerRect = document.getElementById('dodge-player').getBoundingClientRect();
+            
+            for (let i = dodgeObstacles.length - 1; i >= 0; i--) {
+                const obs = dodgeObstacles[i];
+                obs.y += 5;
+                obs.el.style.top = obs.y + 'px';
+                
+                const obsRect = obs.el.getBoundingClientRect();
+                
+                if (obsRect.bottom > playerRect.top && obsRect.top < playerRect.bottom &&
+                    obsRect.right > playerRect.left && obsRect.left < playerRect.right) {
+                    
+                    obs.el.style.background = 'red';
+                    setTimeout(() => {
+                        obs.el.remove();
+                        dodgeObstacles.splice(i, 1);
+                    }, 100);
+                    continue;
+                }
+                
+                if (obs.y > 300) {
+                    obs.el.remove();
+                    dodgeObstacles.splice(i, 1);
+                    dodgeScore += 10;
+                    document.getElementById('dodge-score').textContent = dodgeScore;
+                }
+            }
+        }
+
+        function endDodge() {
+            dodgeActive = false;
+            clearInterval(dodgeInterval);
+            document.removeEventListener('keydown', moveDodgePlayer);
+            dodgeObstacles.forEach(o => o.el.remove());
+            dodgeObstacles = [];
+            alert('Oyun bitti! Skorun: ' + dodgeScore);
+            document.getElementById('dodge-overlay').style.display = 'flex';
+        }
+
+        
+        let aimScore = 0, aimTime = 15, aimTimer, aimActive = false;
+
+        function startAim() {
+            if (aimActive) return;
+            aimActive = true;
+            aimScore = 0;
+            aimTime = 15;
+            document.getElementById('aim-score').textContent = '0';
+            document.getElementById('aim-time').textContent = '15';
+            document.getElementById('aim-overlay').style.display = 'none';
+            
+            aimTimer = setInterval(() => {
+                aimTime--;
+                document.getElementById('aim-time').textContent = aimTime;
+                if (aimTime <= 0) endAim();
+            }, 1000);
+            
+            spawnAimTarget();
+        }
+
+        function spawnAimTarget() {
+            if (!aimActive) return;
+            const area = document.getElementById('aim-area');
+            
+            document.querySelectorAll('.aim-target').forEach(t => t.remove());
+            
+            const target = document.createElement('div');
+            target.className = 'aim-target absolute w-12 h-12 rounded-full border-4 border-green-400 flex items-center justify-center cursor-pointer animate-pulse';
+            target.style.boxShadow = '0 0 20px #00ff00';
+            target.style.left = Math.random() * (area.offsetWidth - 60) + 'px';
+            target.style.top = Math.random() * (area.offsetHeight - 60) + 'px';
+            
+            target.innerHTML = '<div class="w-3 h-3 bg-red-500 rounded-full"></div>';
+            
+            target.onclick = function(e) {
+                e.stopPropagation();
+                aimScore++;
+                document.getElementById('aim-score').textContent = aimScore;
+                this.style.transform = 'scale(1.5)';
+                this.style.opacity = '0';
+                setTimeout(() => {
+                    this.remove();
+                    if (aimActive) spawnAimTarget();
+                }, 100);
+                
+                if (aimScore >= 10) unlockAchievement('ach-8');
+            };
+            
+            area.appendChild(target);
+            
+            setTimeout(() => {
+                if (target.parentNode && aimActive) {
+                    target.remove();
+                    spawnAimTarget();
+                }
+            }, 1500);
+        }
+
+        function endAim() {
+            aimActive = false;
+            clearInterval(aimTimer);
+            document.querySelectorAll('.aim-target').forEach(t => t.remove());
+            alert('Oyun bitti! Skorun: ' + aimScore);
+            document.getElementById('aim-overlay').style.display = 'flex';
+        }
+
+        
+        let mathScore = 0, mathStreak = 0, mathAnswer = 0;
+
+        function startMath() {
+            mathScore = 0;
+            mathStreak = 0;
+            document.getElementById('math-score').textContent = '0';
+            document.getElementById('math-streak').textContent = '0';
+            nextMath();
+            document.getElementById('math-input').focus();
+        }
+
+        function nextMath() {
+            const ops = ['+', '-', '*'];
+            const op = ops[Math.floor(Math.random() * ops.length)];
+            let a = Math.floor(Math.random() * 12) + 1;
+            let b = Math.floor(Math.random() * 12) + 1;
+            
+            if (op === '-') {
+                if (a < b) [a, b] = [b, a];
+                mathAnswer = a - b;
+            } else if (op === '*') {
+                a = Math.floor(Math.random() * 9) + 1;
+                b = Math.floor(Math.random() * 9) + 1;
+                mathAnswer = a * b;
+            } else {
+                mathAnswer = a + b;
+            }
+            
+            const display = document.getElementById('math-display');
+            display.style.transform = 'scale(0)';
+            setTimeout(() => {
+                display.textContent = `${a} ${op} ${b} = ?`;
+                display.style.transform = 'scale(1)';
+            }, 200);
+            document.getElementById('math-input').value = '';
+        }
+
+        function checkMath(e) {
+            if (e.key !== 'Enter') return;
+            const input = parseInt(document.getElementById('math-input').value);
+            const display = document.getElementById('math-display');
+            
+            if (input === mathAnswer) {
+                mathScore += 10;
+                mathStreak++;
+                display.style.color = '#00ff00';
+                document.getElementById('math-score').textContent = mathScore;
+                document.getElementById('math-streak').textContent = mathStreak;
+            } else {
+                mathStreak = 0;
+                display.style.color = '#ff006e';
+                document.getElementById('math-streak').textContent = '0';
+            }
+            
+            setTimeout(() => {
+                display.style.color = '#ff006e';
+                nextMath();
+            }, 500);
+        }
+
+        // Game 15: Coin Flip
+        let coinSelected = null;
+
+        function selectCoin(choice) {
+            coinSelected = choice;
+            document.getElementById('choice-heads').classList.toggle('bg-pink-600', choice === 'heads');
+            document.getElementById('choice-tails').classList.toggle('bg-purple-600', choice === 'tails');
+        }
+
+        function flipCoin() {
+            if (!coinSelected) {
+                alert('Önce Yazı veya Tura seç!');
+                return;
+            }
+            
+            const coin = document.getElementById('coin');
+            coin.style.animation = 'spin 1s ease-in-out';
+            
+            setTimeout(() => {
+                coin.style.animation = '';
+                const result = Math.random() < 0.5 ? 'heads' : 'tails';
+                const resultText = result === 'heads' ? 'YAZI' : 'TURA';
+                const won = result === coinSelected;
+                
+                const resultDiv = document.getElementById('coin-result');
+                resultDiv.innerHTML = `<span class="${won ? 'text-green-400' : 'text-red-400'} text-2xl drop-shadow-lg">${resultText}! ${won ? 'Kazandın!' : 'Kaybettin!'}</span>`;
+                
+                if (won) celebrate();
+            }, 1000);
+        }
+
+        
+        console.log('%c🦋 Twin Protocol Aktif 🦋', 'color: #ff006e; font-size: 20px; font-weight: bold; text-shadow: 0 0 10px #ff006e;');
+        console.log('%c15 oyun yüklendi!', 'color: #8338ec; font-size: 16px;');
+        console.log('%c"Not Dead Yet" modu aktif!', 'color: #3a86ff; font-size: 16px;');
+        console.log('%cMade with %100 twin love 💝', 'color: #ff006e; font-size: 14px;');
+    </script>
+</body>
+</html>
